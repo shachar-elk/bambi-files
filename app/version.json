@@ -1,7 +1,7 @@
 {
-  "versionCode": 16,
-  "versionName": "1.9.4",
-  "notes": "אפשר לבחור שפה: עברית או אנגלית, בהגדרות. בזמן צפייה: חץ למעלה פותח את התפריט, וחץ למטה פותח את סמלי הערוצים.",
-  "notesEn": "While watching: up opens the menu, down opens the channel icons. The language can be changed in Settings.",
-  "sha256": "d822da5fdfc192053aaa463860d552886f6bc93bf66c433822ae9c6c07989241"
+  "versionCode": 17,
+  "versionName": "1.9.5",
+  "notes": "הערוץ ממשיך לנגן ברקע בזמן שמחפשים מה יש בערוצים אחרים. בזמן צפייה: חץ למעלה פותח תפריט, חץ למטה פותח את סמלי הערוצים. אפשר לבחור עברית או אנגלית בהגדרות.",
+  "notesEn": "The channel keeps playing in the background while you look for something else. While watching: up opens the menu, down opens the channel icons.",
+  "sha256": "77ede0af04ce6a25d40a17c5a771b719204c3bc207334d56831243f6bd926b8b"
 }
