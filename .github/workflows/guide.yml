@@ -1,0 +1,29 @@
+name: guide
+on:
+  schedule:
+    - cron: "37 */3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [guide.py, .github/workflows/guide.yml]
+permissions:
+  contents: write
+  actions: write
+concurrency: guide
+jobs:
+  guide:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 guide.py guide.json.gz
+      # A release file rather than a commit, so the history does not grow eight times a day
+      - run: |
+          gh release view guide >/dev/null 2>&1 || gh release create guide --title "Guide" --notes "Updated automatically." --latest=false
+          gh release upload guide guide.json.gz --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
+      # GitHub switches off schedules after 60 days without commits; this keeps this one on
+      - run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/guide.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
