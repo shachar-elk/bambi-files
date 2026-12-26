@@ -1,7 +1,8 @@
 {
-  "versionCode": 19,
-  "versionName": "1.9.7",
-  "notes": "בהוספת ערוצים, כשחוזרים מהערוצים לרשימת המדינות, הסמן חוזר למדינה שבחרתם.",
-  "notesEn": "In Add channels, going back from the channels to the countries returns to the country you chose.",
-  "sha256": "414735ff7af1c82d5dde083bb536df191284b9628567b2f9ae5bd07297de5560"
+  "versionCode": 20,
+  "versionName": "2.0",
+  "notes": "אפשר לבחור מאילו מדינות יוצגו ערוצים במסך הראשי. נוספה השפה הערבית. כשהערוצים ממדינה באזור זמן אחר, מוצגת גם השעה שם.",
+  "notesEn": "Choose which countries' channels the main screen shows. Arabic was added. When the channels are from another time zone, the time there is shown too.",
+  "notesAr": "يمكن اختيار البلدان التي تظهر قنواتها في الشاشة الرئيسية. أُضيفت اللغة العربية. وعندما تكون القنوات من منطقة زمنية أخرى يظهر الوقت هناك أيضًا.",
+  "sha256": "a4bf1a503cfc244606b04f3a71c4151229a7711c78b4795813a33ea1791e4a86"
 }
