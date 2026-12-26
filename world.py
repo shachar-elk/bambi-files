@@ -35,7 +35,7 @@ GENERAL = {"General", "Family", "Entertainment", "Public"}
 # These have Arabic titles and descriptions
 FIRST = ["elcinema.com", "osn.com", "shahid.mbc.net", "sat.tv"]
 # These asked for fewer requests: one at a time, with a rest between them
-SLOW = {"sat.tv", "elcinema.com", "tv.nu", "tataplay.com"}
+SLOW = {"sat.tv", "elcinema.com", "tv.nu", "tataplay.com", "tvplus.com.tr"}
 # What the tool has without knowing which channel it is: (channel, site, the channel's name there, the site's id, language)
 KNOWN = [
     ("MTVLebanon.lb", "elcinema.com", "MTV", "1296", "ar"),
@@ -135,9 +135,13 @@ def grab_site(epg, site, jobs, minutes):
     return got
 
 
+NOTHING = re.compile(r"غير متاح|^(to be announced|tba|no information.*|no programme.*|n/a)$", re.I)
+
+
 def live(rows, now):
-    rows = [[a, b, t, d[:300]] for a, b, t, d in tidy(rows, now - 3600, now + 60 * 3600)]
-    return rows if any(r[1] > now + 3 * 3600 for r in rows) else []
+    """Empty when the site only fills the place: says that it has no guide, or repeats one title all day."""
+    rows = [[a, b, t, d[:300]] for a, b, t, d in tidy([r for r in rows if not NOTHING.search(r[2])], now - 3600, now + 60 * 3600)]
+    return rows if len({r[2] for r in rows}) > 1 and any(r[1] > now + 3 * 3600 for r in rows) else []
 
 
 def grab(epg, out):
@@ -181,7 +185,10 @@ def pack(out, old):
         except (OSError, ValueError, KeyError):
             before = {}
         for cid, rows in before.items():
-            if cid not in channels and (rows := live(rows, now)):
+            if cid in channels:  # some sites leave out what has already begun
+                first = channels[cid][0][0]
+                channels[cid] = [[a, min(b, first), t, d] for a, b, t, d in rows if a < first and b > now - 3600] + channels[cid]
+            elif rows := live(rows, now):
                 channels[cid] = rows
         print(f"{f.name}: {new} new, {len(channels) - new} kept, {f.stat().st_size // 1024} KB")
         if channels:
