@@ -1,7 +1,7 @@
 {
-  "versionCode": 17,
-  "versionName": "1.9.5",
-  "notes": "הערוץ ממשיך לנגן ברקע בזמן שמחפשים מה יש בערוצים אחרים. בזמן צפייה: חץ למעלה פותח תפריט, חץ למטה פותח את סמלי הערוצים. אפשר לבחור עברית או אנגלית בהגדרות.",
-  "notesEn": "The channel keeps playing in the background while you look for something else. While watching: up opens the menu, down opens the channel icons.",
-  "sha256": "77ede0af04ce6a25d40a17c5a771b719204c3bc207334d56831243f6bd926b8b"
+  "versionCode": 18,
+  "versionName": "1.9.6",
+  "notes": "תיקון: התצוגה השתבשה בגלילה ברשימות כשפתחו אותן תוך כדי צפייה בערוץ.",
+  "notesEn": "Fixed: the display got garbled when scrolling lists opened while watching a channel.",
+  "sha256": "1cfbe7aa141587894cbfed1f3682bae85127075bd17ea146ca1c3a0b7bad824b"
 }
