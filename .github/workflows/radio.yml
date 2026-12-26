@@ -1,0 +1,24 @@
+name: radio
+on:
+  schedule:
+    - cron: "47 2 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [radio.py, .github/workflows/radio.yml]
+permissions:
+  contents: write
+  actions: write
+concurrency: radio
+jobs:
+  radio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u radio.py radio.json.gz && ls -l radio.json.gz
+      - run: gh release upload guide radio.json.gz --clobber
+      # GitHub switches off schedules after 60 days without commits; this keeps this one on
+      - run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/radio.yml/enable"
