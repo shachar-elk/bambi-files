@@ -123,8 +123,10 @@ def grab_site(epg, site, jobs, minutes):
         got = {k: v for k, v in read(out.absolute().as_uri(), "id").items() if v}
     except Exception as e:
         got = {}
-        print(f"  {site}: {type(e).__name__} " + pathlib.Path(f"{work}.log").read_text()[-300:].replace("\n", " | "))
-    print(f"  {site}: {len(got)} of {len(jobs)} channels in {time.time() - began:.0f} s", flush=True)
+        print(f"  {site}: {type(e).__name__}")
+    said = pathlib.Path(f"{work}.log").read_text()
+    why = collections.Counter(re.findall(r"ERR: (.{1,80})", said)).most_common(2) or ("" if got else said[-300:].replace("\n", " | "))
+    print(f"  {site}: {len(got)} of {len(jobs)} channels in {time.time() - began:.0f} s {why or ''}", flush=True)
     return got
 
 
@@ -165,7 +167,7 @@ def save(path, now, channels):
 
 
 def pack(out, old):
-    now = int(time.time())
+    now, some = int(time.time()), 0
     for f in sorted(out.glob("guide-*.json.gz")):
         channels = json.load(gzip.open(f))["channels"]
         new = len(channels)
@@ -178,10 +180,13 @@ def pack(out, old):
                 channels[cid] = rows
         print(f"{f.name}: {new} new, {len(channels) - new} kept, {f.stat().st_size // 1024} KB")
         if channels:
+            some += 1
             save(f, now, channels)
         else:
             f.unlink()
+    if not some:
+        sys.exit("Nothing was collected")
 
 
 if __name__ == "__main__":
-    {"grab": grab, "pack": pack}[sys.argv[1]](*map(pathlib.Path, sys.argv[2:]))
+    {"grab": grab, "pack": pack}[sys.argv[1]](*(pathlib.Path(p).resolve() for p in sys.argv[2:]))
