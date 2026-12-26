@@ -1,8 +1,8 @@
 {
-  "versionCode": 21,
-  "versionName": "2.1",
-  "notes": "לוח שידורים גם לערוצים ממדינות אחרות: מה משודר עכשיו, מה אחר כך ומה מחר.",
-  "notesEn": "TV guide for channels from other countries too: what is on now, next and tomorrow.",
-  "notesAr": "دليل برامج لقنوات الدول الأخرى أيضًا: ما يُعرض الآن وما بعده وغدًا.",
-  "sha256": "73c96356508be7c12668fe0de396d45393566133e39638d74db39f977d45f690"
+  "versionCode": 22,
+  "versionName": "2.2",
+  "notes": "חדש: רדיו. תחנות מכל העולם לפי מדינה, עם חיפוש ומועדפים. נפתח מהתפריט העליון.",
+  "notesEn": "New: radio. Stations from all over the world by country, with search and favorites. It opens from the top menu.",
+  "notesAr": "جديد: الراديو. محطات من كل العالم حسب البلد، مع بحث ومفضلة. يُفتح من القائمة العلوية.",
+  "sha256": "b29213260d29c725eaaaaa3c396d6ea51fbbd089f601e5af9f27c5bcf34ac3f2"
 }
