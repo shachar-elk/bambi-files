@@ -15,6 +15,7 @@ import urllib.request
 SERVERS = ["https://de1.api.radio-browser.info", "https://de2.api.radio-browser.info", "https://all.api.radio-browser.info"]
 CODES = {"gb": "uk"}  # as the app's country list has them
 MOST = 120
+DULL = {"ilstations", "hls", "ard", "radio", "music", "fm", "live", "24/7", "ad-free", "internet radio", "online radio"}  # tags that say nothing
 CODECS = {"MP3", "AAC", "AAC+", "OGG", "FLAC", "UNKNOWN", ""}
 
 
@@ -46,7 +47,7 @@ def stations(rows):
         names.add(key)
         urls.add(url)
         logo = (r.get("favicon") or "").strip()
-        tags = [t for t in (clean(t).lower() for t in r.get("tags", "").split(",")) if 1 < len(t) < 25][:4]
+        tags = [t for t in (clean(t).lower() for t in r.get("tags", "").split(",")) if 1 < len(t) < 25 and t not in DULL][:4]
         out.append([r["stationuuid"], name, url, logo if logo.startswith("http") and not logo.lower().endswith(".ico") else "", ",".join(tags), "1" if r.get("hls") else ""])
     return out[:MOST]
 
