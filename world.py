@@ -34,6 +34,8 @@ MOST = 120  # channels in one country
 GENERAL = {"General", "Family", "Entertainment", "Public"}
 # These have Arabic titles and descriptions
 FIRST = ["elcinema.com", "osn.com", "shahid.mbc.net", "sat.tv"]
+# These asked for fewer requests: one at a time, with a rest between them
+SLOW = {"sat.tv", "elcinema.com", "tv.nu", "tataplay.com"}
 # What the tool has without knowing which channel it is: (channel, site, the channel's name there, the site's id, language)
 KNOWN = [
     ("MTVLebanon.lb", "elcinema.com", "MTV", "1296", "ar"),
@@ -49,6 +51,9 @@ KNOWN = [
     ("NoursatEnglish.lb", "sat.tv", "Noursat English", "2#53#Noursat English", "en"),
     ("PalestineAlYawm.lb", "sat.tv", "فلسطين اليوم", "1#33#فلسطين اليوم", "ar"),
 ]
+
+# The same moment for every channel, so that a page that lists many of them is asked for once
+TODAY = time.strftime("%Y-%m-%dT%H:00:00Z", time.gmtime())
 
 Source = collections.namedtuple("Source", "site id lang name feed")
 
@@ -113,8 +118,8 @@ def grab_site(epg, site, jobs, minutes):
     out.unlink(missing_ok=True)
     began = time.time()
     with open(f"{work}.log", "w") as log:
-        p = subprocess.Popen(["npm", "run", "grab", "---", f"--channels={work}.channels.xml", f"--output={out}", "--days=2", "--maxConnections=2", "--timeout=20000"],
-                             cwd=epg, stdout=log, stderr=log, start_new_session=True)
+        p = subprocess.Popen(["npm", "run", "grab", "---", f"--channels={work}.channels.xml", f"--output={out}", "--days=2", "--timeout=20000"] + (["--maxConnections=1", "--delay=3000"] if site in SLOW else ["--maxConnections=2"]),
+                             cwd=epg, env={**os.environ, "CURR_DATE": TODAY}, stdout=log, stderr=log, start_new_session=True)
         try:
             p.wait(minutes * 60)
         except subprocess.TimeoutExpired:
