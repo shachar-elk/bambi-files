@@ -33,23 +33,15 @@ COUNTRIES = {c: "ar en fr" for c in "sy lb eg iq jo ps sa ae ma kw qa bh om ye d
 MOST = 120  # channels in one country
 GENERAL = {"General", "Family", "Entertainment", "Public"}
 # These have Arabic titles and descriptions
-FIRST = ["elcinema.com", "osn.com", "shahid.mbc.net", "sat.tv"]
+FIRST = ["elcinema.com", "osn.com", "shahid.mbc.net"]
+# These refuse automatic requests, so they are not asked
+REFUSED = {"sat.tv", "tv.nu"}
 # These asked for fewer requests: one at a time, with a rest between them
-SLOW = {"sat.tv", "elcinema.com", "tv.nu", "tataplay.com", "tvplus.com.tr"}
+SLOW = {"elcinema.com", "tataplay.com", "tvplus.com.tr"}
 # What the tool has without knowing which channel it is: (channel, site, the channel's name there, the site's id, language)
 KNOWN = [
     ("MTVLebanon.lb", "elcinema.com", "MTV", "1296", "ar"),
     ("LBCInternational.lb", "elcinema.com", "LBCI", "1168", "ar"),
-    ("SyriaTV.sy", "sat.tv", "Syria TV HD", "1#33#Syria TV HD", "en"),
-    ("RojavaTV.sy", "sat.tv", "Rojava TV HD", "1#33#Rojava TV HD", "en"),
-    ("HalabTodayTV.sy", "sat.tv", "حلب اليوم", "1#33#حلب اليوم", "ar"),
-    ("AlMayadeenTV.lb", "sat.tv", "الميادين", "1#33#الميادين", "ar"),
-    ("TahaTV.lb", "sat.tv", "طه", "1#33#طه", "ar"),
-    ("Noursat.lb", "sat.tv", "نورسات", "1#33#نورسات", "ar"),
-    ("NourElShabeb.lb", "sat.tv", "نورسات الشباب", "1#33#نورسات الشباب", "ar"),
-    ("NourAlKoddass.lb", "sat.tv", "نور القداس", "1#33#نور القداس", "ar"),
-    ("NoursatEnglish.lb", "sat.tv", "Noursat English", "2#53#Noursat English", "en"),
-    ("PalestineAlYawm.lb", "sat.tv", "فلسطين اليوم", "1#33#فلسطين اليوم", "ar"),
 ]
 
 # The same moment for every channel, so that a page that lists many of them is asked for once
@@ -85,7 +77,7 @@ def wanted():
 
 def sources(epg):
     """{channel: [Source]}, without the sites that the tool reports as broken."""
-    broken = set(re.findall(r'sites/([^"]+)">.*🔴', (epg / "SITES.md").read_text()))
+    broken = set(re.findall(r'sites/([^"]+)">.*🔴', (epg / "SITES.md").read_text())) | REFUSED
     out = collections.defaultdict(list)
     for cid, site, name, sid, lang in KNOWN:
         out[cid].append(Source(site, sid, lang, name, ""))

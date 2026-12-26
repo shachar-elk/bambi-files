@@ -1,8 +1,8 @@
 {
-  "versionCode": 20,
-  "versionName": "2.0",
-  "notes": "אפשר לבחור מאילו מדינות יוצגו ערוצים במסך הראשי. נוספה השפה הערבית. כשהערוצים ממדינה באזור זמן אחר, מוצגת גם השעה שם.",
-  "notesEn": "Choose which countries' channels the main screen shows. Arabic was added. When the channels are from another time zone, the time there is shown too.",
-  "notesAr": "يمكن اختيار البلدان التي تظهر قنواتها في الشاشة الرئيسية. أُضيفت اللغة العربية. وعندما تكون القنوات من منطقة زمنية أخرى يظهر الوقت هناك أيضًا.",
-  "sha256": "a4bf1a503cfc244606b04f3a71c4151229a7711c78b4795813a33ea1791e4a86"
+  "versionCode": 21,
+  "versionName": "2.1",
+  "notes": "לוח שידורים גם לערוצים ממדינות אחרות: מה משודר עכשיו, מה אחר כך ומה מחר.",
+  "notesEn": "TV guide for channels from other countries too: what is on now, next and tomorrow.",
+  "notesAr": "دليل برامج لقنوات الدول الأخرى أيضًا: ما يُعرض الآن وما بعده وغدًا.",
+  "sha256": "73c96356508be7c12668fe0de396d45393566133e39638d74db39f977d45f690"
 }
