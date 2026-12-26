@@ -1,0 +1,47 @@
+name: world guide
+on:
+  schedule:
+    - cron: "17 0,12 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [world.py, .github/workflows/world.yml]
+permissions: {}
+concurrency: world
+jobs:
+  # The public tool runs here, where it cannot change anything
+  grab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/checkout@v4
+        with: { repository: iptv-org/epg, path: epg, persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-audit --no-fund
+        working-directory: epg
+      - run: python3 -u world.py grab epg out
+      - uses: actions/upload-artifact@v4
+        with: { name: guides, path: out, retention-days: 1 }
+  publish:
+    needs: grab
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: guides, path: out }
+      - run: mkdir -p old && (gh release download guide --pattern 'guide-*.json.gz' --dir old || true)
+      - run: python3 world.py pack out old
+      - run: gh release upload guide out/guide-*.json.gz --clobber
+      # GitHub switches off schedules after 60 days without commits; this keeps this one on
+      - run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/world.yml/enable"
