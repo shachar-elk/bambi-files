@@ -1,0 +1,24 @@
+name: countries
+on:
+  schedule:
+    - cron: "23 3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [countries.py, .github/workflows/countries.yml]
+permissions:
+  contents: write
+  actions: write
+concurrency: countries
+jobs:
+  countries:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 countries.py countries.json
+      - run: gh release upload guide countries.json --clobber
+      # GitHub switches off schedules after 60 days without commits; this keeps this one on
+      - run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/countries.yml/enable"
