@@ -1,8 +1,8 @@
 {
-  "versionCode": 31,
-  "versionName": "2.11",
-  "notes": "מסך הפתיחה מחכה עד שהלוגואים של הערוצים מוכנים.",
-  "notesEn": "The opening screen waits until the channel logos are ready.",
-  "notesAr": "شاشة البدء تنتظر حتى تصبح شعارات القنوات جاهزة.",
-  "sha256": "c7c59e648869583b00da26d5e196c8664602f2c7295e836d17cb857e45a1622f"
+  "versionCode": 33,
+  "versionName": "2.13",
+  "notes": "אפשר לראות מה ישודר בערוצים אחרים בלי לעזוב את השידור: חץ למטה פותח את הערוצים, ושמאלה עובר לתוכניות הבאות. אישור על תוכנית קובע תזכורת. ובהגדרות אפשר להוסיף רשימת ערוצים שלמה (M3U) לפי כתובת.",
+  "notesEn": "See what is coming up on other channels while you keep watching: press Down for the channels, then Left for their next programs. Press OK on a program to set a reminder. In Settings you can also add a whole channel playlist (M3U) by its address.",
+  "notesAr": "يمكنكم معرفة ما سيُعرض على القنوات الأخرى دون مغادرة البث: السهم السفلي يفتح القنوات، والأيسر ينتقل إلى البرامج التالية. اضغطوا موافق على برنامج لضبط تذكير. ومن الإعدادات يمكن إضافة قائمة قنوات كاملة (M3U) بعنوانها.",
+  "sha256": "ce3658f4f22c0f3c67d22f022a40a28d78a452086869596e28985ba1b26c5252"
 }
