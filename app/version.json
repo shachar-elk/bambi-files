@@ -1,8 +1,8 @@
 {
-  "versionCode": 33,
-  "versionName": "2.13",
-  "notes": "אפשר לראות מה ישודר בערוצים אחרים בלי לעזוב את השידור: חץ למטה פותח את הערוצים, ושמאלה עובר לתוכניות הבאות. אישור על תוכנית קובע תזכורת. ובהגדרות אפשר להוסיף רשימת ערוצים שלמה (M3U) לפי כתובת.",
-  "notesEn": "See what is coming up on other channels while you keep watching: press Down for the channels, then Left for their next programs. Press OK on a program to set a reminder. In Settings you can also add a whole channel playlist (M3U) by its address.",
-  "notesAr": "يمكنكم معرفة ما سيُعرض على القنوات الأخرى دون مغادرة البث: السهم السفلي يفتح القنوات، والأيسر ينتقل إلى البرامج التالية. اضغطوا موافق على برنامج لضبط تذكير. ومن الإعدادات يمكن إضافة قائمة قنوات كاملة (M3U) بعنوانها.",
-  "sha256": "ce3658f4f22c0f3c67d22f022a40a28d78a452086869596e28985ba1b26c5252"
+  "versionCode": 34,
+  "versionName": "2.14",
+  "notes": "הרשמה מהטלפון: סורקים ברקוד במסך הכניסה והטלוויזיה נפתחת לבד. כשמקור הערוצים לא עונה או שערוץ לא נפתח, האפליקציה מחפשת במקורות גיבוי. ערוץ שנפל חוזר לבד, בלי הודעות שמתחלפות. ובהגדרות נוסף עמוד הפרטיות.",
+  "notesEn": "Register from your phone: scan the code on the sign-in screen and the TV opens by itself. When the channel source does not answer or a channel does not open, the app looks in backup sources. A channel that went down comes back by itself, without flickering messages. The privacy page is now in Settings.",
+  "notesAr": "التسجيل من الهاتف: امسحوا الرمز في شاشة الدخول وسيُفتح التلفاز تلقائيًا. عندما لا يستجيب مصدر القنوات أو لا تُفتح قناة، يبحث التطبيق في مصادر احتياطية. القناة التي تتوقف تعود تلقائيًا دون رسائل متبدلة. وأُضيفت صفحة الخصوصية إلى الإعدادات.",
+  "sha256": "fcd85973c38d2fe3769f931d3503b5fff1efbe6df58851c6077ee00c01388918"
 }
